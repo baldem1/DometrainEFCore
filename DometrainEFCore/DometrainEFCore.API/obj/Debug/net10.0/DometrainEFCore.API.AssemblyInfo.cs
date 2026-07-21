@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DometrainEFCore.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+544d7b7d57a60bb6733952ffa4c2333f681de58f")]
 [assembly: System.Reflection.AssemblyProductAttribute("DometrainEFCore.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DometrainEFCore.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
