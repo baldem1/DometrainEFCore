@@ -25,4 +25,15 @@ public class MoviesController : Controller
             .ToListAsync();
         return Ok(movies);
     }
+
+    [HttpPost]
+    [ProducesResponseType(typeof(Movie), StatusCodes.Status201Created)]
+    public async Task<IActionResult> Create([FromBody] Movie movie)
+    {
+        await _context.Movies.AddAsync(movie);
+        await _context.SaveChangesAsync();
+
+        return Ok();
+    }
+    
 }   
