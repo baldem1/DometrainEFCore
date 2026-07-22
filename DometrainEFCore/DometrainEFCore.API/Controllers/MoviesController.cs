@@ -2,6 +2,7 @@
 using DometrainEFCore.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualBasic;
 
 namespace DometrainEFCore.API.Controllers;
 
@@ -35,6 +36,26 @@ public class MoviesController : Controller
         return movie == null
             ? NotFound()
             : Ok(movie);
+    }
+
+    [HttpGet("by-year/{year:int}")]
+    [ProducesResponseType(typeof(List<Movie>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAllByYear([FromRoute] int year)
+    {
+      /*  var allMovies = _context.Movies;
+        var filteredMovies = allMovies.Where(m => m.ReleaseDate.Year == year);
+        return Ok(await filteredMovies.ToListAsync());
+        */
+     /*IQueryable<Movie> allMovies = _context.Movies;
+      IQueryable<Movie> filteredMovies = allMovies.Where(m => m.ReleaseDate.Year == year);
+      return Ok(await filteredMovies.ToListAsync());
+      */
+     
+     var filteredMovies = from movie in _context.Movies
+         where movie.ReleaseDate.Year == year
+         select movie;
+     return Ok(await filteredMovies.ToListAsync());
+     
     }
 
     [HttpPost]
