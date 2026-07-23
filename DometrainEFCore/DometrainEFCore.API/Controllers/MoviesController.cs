@@ -51,11 +51,17 @@ public class MoviesController : Controller
       return Ok(await filteredMovies.ToListAsync());
       */
      
-     var filteredMovies = from movie in _context.Movies
+     /*var filteredMovies = from movie in _context.Movies
          where movie.ReleaseDate.Year == year
          select movie;
      return Ok(await filteredMovies.ToListAsync());
-     
+     */
+
+     var filteredTitles = await _context.Movies
+         .Where(movie => movie.ReleaseDate.Year == year)
+         .Select(movie => new MovieTitle {Id = movie.Identifier, Title = movie.Title })
+         .ToListAsync();
+     return Ok(filteredTitles);
     }
 
     [HttpPost]

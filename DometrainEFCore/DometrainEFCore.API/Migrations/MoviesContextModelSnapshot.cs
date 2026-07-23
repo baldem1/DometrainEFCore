@@ -24,7 +24,7 @@ namespace DometrainEFCore.Migrations
 
             modelBuilder.Entity("DometrainEFCore.API.Models.Movie", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<Guid>("Identifier")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
@@ -32,14 +32,16 @@ namespace DometrainEFCore.Migrations
                         .HasColumnType("date");
 
                     b.Property<string>("Synopsis")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("varchar(max)")
+                        .HasColumnName("Plot");
 
                     b.Property<string>("Title")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(128)
+                        .HasColumnType("varchar");
 
-                    b.HasKey("Id");
+                    b.HasKey("Identifier");
 
-                    b.ToTable("Movies");
+                    b.ToTable("Pictures");
                 });
 #pragma warning restore 612, 618
         }
