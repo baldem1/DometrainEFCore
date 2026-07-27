@@ -2,7 +2,6 @@
 using DometrainEFCore.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualBasic;
 
 namespace DometrainEFCore.API.Controllers;
 
