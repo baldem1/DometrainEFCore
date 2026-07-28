@@ -6,7 +6,7 @@ namespace DometrainEFCore.API.Models;
 public class Movie
 {
     // [Key]
-    public Guid Identifier { get; set; }
+    public int Identifier { get; set; }
     //Datannotation
   //  [MaxLength(128)]
   // [Column(TypeName = "varchar")]
@@ -15,10 +15,13 @@ public class Movie
     public DateOnly ReleaseDate { get; set; }
     // [Column("Plot", TypeName = "varchar(max)")]
     public string? Synopsis { get; set; }
+    
+    public Genre? Genre { get; set; }
+    public int MainGenreId { get; set; }
 }
 
 public class MovieTitle
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
     public string? Title { get; set; }
 }

@@ -25,5 +25,11 @@ public class MovieMapping : IEntityTypeConfiguration<Movie>
         builder.Property(movie => movie.Synopsis)
             .HasColumnType("varchar(max)")
             .HasColumnName("Plot");
+
+        builder
+            .HasOne(movie => movie.Genre)
+            .WithMany(genre => genre.Movies)
+            .HasPrincipalKey(genre => genre.Id)
+            .HasForeignKey(movie => movie.MainGenreId);
     }
 }

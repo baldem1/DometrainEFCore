@@ -26,12 +26,16 @@ public class MoviesController : Controller
         return Ok(movies);
     }
 
-    [HttpGet("{Id:guid}")]
+    [HttpGet("{Identifier:int}")]
     [ProducesResponseType(typeof(Movie), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> Get([FromRoute] Guid Id)
+    public async Task<IActionResult> Get([FromRoute] int id)
     {
-        var movie = await _context.Movies.FindAsync(Id);
+        //var movie = await _context.Movies.FindAsync(Identifier);
+        var movie = await _context.Movies
+            .Include(movie => movie.Genre)
+            .SingleOrDefaultAsync(m => m.Identifier == id);
+        
         return movie == null
             ? NotFound()
             : Ok(movie);
@@ -65,18 +69,42 @@ public class MoviesController : Controller
 
     [HttpPost]
     [ProducesResponseType(typeof(Movie), StatusCodes.Status201Created)]
-    public async Task<IActionResult> Create([FromBody] Movie movie)
+    public async Task<IActionResult> Create([FromBody] List<Movie> movies)
     {
-        await _context.Movies.AddAsync(movie);
+       await _context.Movies.AddRangeAsync(movies);
         await _context.SaveChangesAsync();
 
-        return Ok();
-    }
+        return Ok(movies);
+    /*
+          var movieEntities = movies.Select(movie => new Movie
+          {
+              Identifier = movie.Identifier,
+              Title = movie.Title,
+              ReleaseDate = movie.ReleaseDate,
+              Synopsis = movie.Synopsis,
+              MainGenreId = movie.MainGenreId
+          }).ToList();
+
+          await _context.Movies.AddRangeAsync(movieEntities);
+          await _context.SaveChangesAsync();
+
+          return Ok(movieEntities);*/
+      }
+    
+        [HttpPost("Genres")]
+        public async Task<IActionResult> Create([FromBody] List<Genre> genres)
+        {
+            await _context.Genres.AddRangeAsync(genres);
+            await _context.SaveChangesAsync();
+
+            return Ok(genres);
+        }
+    
 
     [HttpPut]
     [ProducesResponseType(typeof(Movie), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> Update([FromRoute] Guid Id, [FromBody] Movie movie)
+    public async Task<IActionResult> Update([FromRoute] int Id, [FromBody] Movie movie)
     {
         // throw new NotImplementedException();
         var existingMovie = await _context.Movies.FindAsync(Id);
@@ -90,10 +118,10 @@ public class MoviesController : Controller
     }
     
 
-[HttpDelete ("{Id:guid}")]
+[HttpDelete ("{Id:int}")]
     [ProducesResponseType(typeof(Movie), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> Delete([FromRoute] Guid Id, Movie movie)
+    public async Task<IActionResult> Delete([FromRoute] int Id, Movie movie)
     {
         var existingMovie = await _context.Movies.FindAsync(Id);
         if (existingMovie is null)
