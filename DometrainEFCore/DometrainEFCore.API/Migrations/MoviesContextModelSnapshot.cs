@@ -29,6 +29,7 @@ namespace DometrainEFCore.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateOnly>("ReleaseDate")
+                        .HasMaxLength(128)
                         .HasColumnType("date");
 
                     b.Property<string>("Synopsis")
@@ -36,12 +37,13 @@ namespace DometrainEFCore.Migrations
                         .HasColumnName("Plot");
 
                     b.Property<string>("Title")
+                        .IsRequired()
                         .HasMaxLength(128)
                         .HasColumnType("varchar");
 
                     b.HasKey("Identifier");
 
-                    b.ToTable("Pictures");
+                    b.ToTable("Pictures", (string)null);
                 });
 #pragma warning restore 612, 618
         }

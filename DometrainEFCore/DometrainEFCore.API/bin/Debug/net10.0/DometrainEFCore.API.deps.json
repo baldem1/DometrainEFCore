@@ -9,6 +9,7 @@
       "DometrainEFCore.API/1.0.0": {
         "dependencies": {
           "Bondx.MinimalApi.Extensions": "1.0.1",
+          "Microsoft.EntityFrameworkCore": "10.0.10",
           "Microsoft.EntityFrameworkCore.Design": "10.0.10",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.10",
           "Serilog": "4.4.0",
