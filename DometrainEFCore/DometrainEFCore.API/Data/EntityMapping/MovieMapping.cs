@@ -1,4 +1,5 @@
-﻿using DometrainEFCore.API.Models;
+﻿using Dometrain.EFCore.API.Data.ValueConverters;
+using DometrainEFCore.API.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -16,11 +17,10 @@ public class MovieMapping : IEntityTypeConfiguration<Movie>
             .HasColumnType("varchar")
             .HasMaxLength(128)
             .IsRequired();
-        
-        builder.Property(movie => movie.ReleaseDate)
-            .HasColumnType("date")
-            .HasMaxLength(128)
-            .IsRequired();
+
+        builder.Property(movie => movie.ReleaseDate) 
+            .HasColumnType("char(8)")
+            .HasConversion(new DateTimeToChar8Convertor());
 
         builder.Property(movie => movie.Synopsis)
             .HasColumnType("varchar(max)")

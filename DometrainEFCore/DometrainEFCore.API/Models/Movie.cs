@@ -12,7 +12,7 @@ public class Movie
   // [Column(TypeName = "varchar")]
     public string? Title { get; set; }
     //  [Column(TypeName = "date")]
-    public DateOnly ReleaseDate { get; set; }
+    public DateTime ReleaseDate { get; set; }
     // [Column("Plot", TypeName = "varchar(max)")]
     public string? Synopsis { get; set; }
     
